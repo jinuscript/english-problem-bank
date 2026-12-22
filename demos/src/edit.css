@@ -22,7 +22,7 @@
 .ed .ed-caret[data-on] { opacity: 1; }
 
 .ed .ed-bar { display: flex; margin-top: 12px; padding-bottom: 14px; font-family: var(--ss-font); }
-.ed .ed-rev.ss-button { height: 32px; }
+.ed .ed-rev.ss-button { height: 32px; padding: 0 14px; border-radius: 10px; font-size: 13px; }
 .ed .ed-ans { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 16px; align-items: center; margin-bottom: 18px; padding: 14px 16px; border-radius: 12px; background: #2e2b24; font-family: var(--ss-font); }
 .ed .ed-al { color: var(--ss-text-faint); font-size: 12px; font-weight: 600; }
 .ed .ed-av { color: #d9b86c; font-size: 16px; font-weight: 700; line-height: 1; }

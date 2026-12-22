@@ -18,5 +18,3 @@
 .ty .ss-stage[data-layout='compact'] .ty-ctx { display: none; }
 .ty .ss-stage[data-layout='compact'] .ty-var { display: none; }
 .ty .ss-stage[data-layout='compact'] .ty-go.ss-button { width: 230px; }
-.ty .ss-stage[data-layout='compact'] .ty-prev { display: none; }
-.ty .ty-prev.ss-button { height: 40px; border-radius: 12px; }

@@ -62,7 +62,6 @@ export default function Types() {
                 </div>
               </div>
               <div className="ty-nav">
-                <Button className="g-btn2 ty-prev">이전</Button>
                 <Button className="g-btn ty-go" data-target="go">{`${n}문항으로 문제 만들기`}</Button>
               </div>
             </div>
