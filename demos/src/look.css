@@ -1,0 +1,82 @@
+/* The tool's own look, from prototype.html :root, on the kit's dark theme.
+   Every demo stage carries .g; all selectors are scoped under it. */
+.g .ss-stage {
+  --ss-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --ss-accent: #3b82f6;
+  --ss-accent-soft: #1f2d47;
+  --ss-accent-text: #82b1ff;
+  --ss-canvas: #17171c;      /* the tool's page (--bg) */
+  --ss-surface: #202027;     /* its cards (--card) */
+  --ss-raised: #2c2c35;      /* chips, passage cards (--raise) */
+  --ss-chrome: #1c1c22;
+  --ss-well: #111115;        /* the stage ground, a step under the page */
+  --ss-line: #33333d;
+  --ss-text-strong: #ececef;
+  --ss-text: #9e9ea6;
+  --ss-text-faint: #6f6f78;
+  --ss-radius-window: 14px;
+  overflow: hidden;
+  background: var(--ss-well);
+  border-radius: 16px;
+  letter-spacing: -0.005em;
+  word-break: keep-all;
+}
+
+/* the hero window: corner bleed, one shadow for the page */
+.g .g-win { position: absolute; box-shadow: var(--ss-shadow-hero); }
+.g .g-win .ss-window__body { background: var(--ss-canvas); }
+.g .g-win[data-receded] { opacity: 1; filter: brightness(0.62); }
+.g .g-win { transition: filter 0.35s ease, transform 0.5s cubic-bezier(0.45, 0, 0.1, 1); }
+
+/* the tool's card */
+.g .g-card { background: var(--ss-surface); border-radius: 18px; padding: 18px; }
+.g .g-h { color: var(--ss-text-strong); font-size: 16px; font-weight: 700; line-height: 1.3; }
+.g .g-d { color: var(--ss-text); font-size: 12.5px; line-height: 1.45; margin-top: 4px; }
+
+/* the tool's big blue button: the kit Button, restyled */
+.g .g-btn.ss-button { height: 40px; padding: 0 18px; border-radius: 12px; font-size: 14px; font-weight: 600; background: var(--ss-accent); color: #fff; box-shadow: none; }
+.g .g-btn.ss-button[data-hover] { background: #2f71e0; }
+.g .g-btn.ss-button[data-pressed] { background: #2a66cc; }
+.g .g-btn2.ss-button { height: 34px; padding: 0 14px; border-radius: 10px; font-size: 13px; font-weight: 600; background: var(--ss-raised); color: var(--ss-text-strong); box-shadow: none; }
+.g .g-btn2.ss-button[data-hover] { background: #35353f; }
+
+/* passage badges: kind + grade, as on the tool's cards */
+.g .g-bdg { display: inline-flex; gap: 5px; }
+.g .g-k, .g .g-gr { font-size: 10.5px; font-weight: 600; line-height: 1; padding: 4px 6px; border-radius: 6px; }
+.g .g-k { color: #cdbfff; background: #463d6f; }
+.g .g-k[data-k="대화문"] { color: #ffb196; background: #593a2f; }
+.g .g-gr { color: #f2cd55; box-shadow: inset 0 0 0 1.25px color-mix(in srgb, #f2cd55 70%, transparent); }
+.g .g-gr[data-g="중2"] { color: #86d78f; box-shadow: inset 0 0 0 1.25px color-mix(in srgb, #86d78f 70%, transparent); }
+
+/* type chips: the tool's toggles, with their check disc */
+.g .g-chip { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 9px; border-radius: 10px; background: var(--ss-raised); color: var(--ss-text-strong); font-size: 12.5px; font-weight: 500; white-space: nowrap; flex: none; transition: background 0.15s, box-shadow 0.15s; }
+.g .g-chip[data-on] { background: var(--ss-accent-soft); box-shadow: inset 0 0 0 1.5px var(--ss-accent); }
+.g .ss-stage[data-layout='compact'] .g-chip[data-wide-only] { display: none; }
+.g .g-chip .ss-check { flex: none; }
+.g .g-chip .ss-check__ring { stroke: #45454f; stroke-width: 1.6; }
+.g .g-chip .ss-check__fill { fill: var(--ss-accent); }
+.g .g-chip .ss-check__tick { stroke: #fff; }
+
+/* the toast the tool shows */
+.g .g-toast.ss-toast { background: #3a3a44; color: var(--ss-text-strong); font-size: 13px; font-weight: 500; border-radius: 12px; box-shadow: var(--ss-shadow-float); }
+
+/* placeholder lines in the tool's grays */
+.g .ss-bar { background: rgba(255, 255, 255, 0.08); }
+
+/* same box as .ss-fit, so Replay sits on the graphic */
+.g-wrap { position: relative; max-width: 640px; margin-inline: auto; container-type: inline-size;
+  /* Replay is centred in the 38px title bar of the window under it, not across its edge.
+     --bt: that window's top and --dw: the design width, both in design px; the stage scales
+     the design to the box, so the position scales with 100cqw too. */
+  --bt: 24; --dw: 640; }
+.g-wrap:has(.sd) { --bt: 50; } /* the AI window, behind and lower */
+.g-wrap:has(.pa) { --bt: 44; } /* the tool window, behind and lower */
+.g-wrap:has(.ss-stage[data-layout='compact']) { --bt: 16; --dw: 358; max-width: 358px; } /* the compact design is never drawn wider than 358 */
+.g-replay { position: absolute; right: 10px; top: calc(100cqw * (var(--bt) + 19) / var(--dw) - 14px); z-index: 3; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 10px; border: 0; border-radius: 8px; background: rgba(23, 23, 28, 0.72); color: #c9c9cf; font: 600 12px/1 "Pretendard Variable", Pretendard, sans-serif; cursor: pointer; opacity: 0; transition: opacity 0.2s; backdrop-filter: blur(6px); }
+.g-wrap:hover .g-replay, .g-replay:focus-visible, .g-wrap[data-done] .g-replay { opacity: 1; }
+.g-replay:focus-visible { outline: 2px solid #82b1ff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .g-replay { display: none; } }
+
+/* the window title centered on the bar itself, a box no wider than its words */
+.g .g-win .ss-window__bar { position: relative; }
+.g .g-win .ss-window__title { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; flex: none; white-space: nowrap; }

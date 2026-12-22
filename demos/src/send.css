@@ -1,0 +1,45 @@
+/* two windows: the tool on the left, the AI chat over its right side;
+   the one in use is in front, the other receded */
+.sd .sd-app { left: 24px; top: 24px; width: 420px; height: 360px; z-index: 1; }
+.sd .sd-ai { left: 240px; top: 50px; width: 440px; height: 360px; z-index: 0; }
+.sd .g-win[data-front] { z-index: 2; }
+.sd .sd-appb { padding: 18px; }
+.sd .sd-card { display: grid; gap: 4px; width: 300px; }
+.sd .sd-copy.ss-button { margin-top: 14px; justify-self: stretch; }
+
+.sd .sd-aib { display: grid; grid-template-rows: 142px auto; gap: 12px; padding: 16px 18px; width: 376px; }
+.sd .sd-thread { position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
+.sd .sd-mewrap { display: flex; padding-bottom: 12px; }
+.sd .sd-hello { position: absolute; left: 0; right: 0; top: 52px; text-align: center; color: var(--ss-text); font-size: 14px; font-weight: 600; transition: opacity 0.3s ease; opacity: 0; }
+.sd .sd-hello[data-on] { opacity: 1; }
+.sd .sd-me { margin-left: auto; width: max-content; max-width: 280px; display: grid; gap: 8px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--ss-raised); }
+.sd .sd-first { color: var(--ss-text-strong); font-size: 12.5px; font-weight: 500; }
+.sd .sd-lines { display: grid; gap: 9px; }
+.sd .sd-thinking { color: var(--ss-text); font-size: 12.5px; }
+.sd .sd-ans { display: grid; gap: 8px; justify-items: start; }
+.sd .sd-stream { color: var(--ss-text-strong); font-size: 12.5px; line-height: 1.5; }
+.sd .sd-code { display: grid; gap: 9px; width: 260px; padding: 10px 12px; border-radius: 10px; background: var(--ss-well); opacity: 0; transform: translateY(6px); transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); }
+.sd .sd-code { will-change: transform; }
+.sd .sd-code[data-on] { opacity: 1; transform: none; }
+.sd .sd-codet { color: var(--ss-text-faint); font-size: 11px; font-family: var(--ss-mono); }
+
+/* composer: placeholder and the pasted request share one slot */
+.sd .sd-comp { position: relative; display: grid; grid-template-areas: 'slot'; align-items: center; min-height: 58px; padding: 10px 52px 10px 14px; border-radius: 16px; background: var(--ss-surface); box-shadow: inset 0 0 0 1px var(--ss-line); transition: box-shadow 0.2s; }
+.sd .sd-comp[data-focus] { box-shadow: inset 0 0 0 1.5px #45454f; }
+.sd .sd-draft, .sd .sd-ph { grid-area: slot; transition: opacity 0.2s ease; }
+.sd .sd-draft { display: grid; gap: 8px; opacity: 0; }
+.sd .sd-draft[data-on] { opacity: 1; }
+.sd .sd-ph { color: var(--ss-text-faint); font-size: 12.5px; opacity: 0; transition-delay: 0.12s; }
+.sd .sd-ph[data-on] { opacity: 1; }
+.sd .sd-send { position: absolute; right: 12px; top: 50%; margin-top: -15px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--ss-raised); color: var(--ss-text-faint); transition: background 0.15s, color 0.15s; }
+.sd .sd-send[data-on] { background: var(--ss-accent); color: #fff; }
+
+/* phone column: the tool above, the chat in front lower down */
+.sd .ss-stage[data-layout='compact'] .sd-app { left: 16px; top: 16px; width: 380px; height: 260px; }
+.sd .ss-stage[data-layout='compact'] .sd-card { width: 290px; }
+.sd .ss-stage[data-layout='compact'] .sd-ai { left: 30px; top: 150px; width: 380px; height: 300px; }
+.sd .ss-stage[data-layout='compact'] .sd-aib { grid-template-rows: 92px auto; padding: 12px 14px; width: 304px; }
+.sd .ss-stage[data-layout='compact'] .sd-first { white-space: normal; }
+.sd .ss-stage[data-layout='compact'] .sd-hello { top: 30px; }
+.sd .ss-stage[data-layout='compact'] .sd-me { max-width: 220px; }
+.sd .ss-stage[data-layout='compact'] .sd-code { display: none; }

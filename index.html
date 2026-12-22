@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중학 영어 문제 은행</title>
+<meta name="claude:search" content="중학교 영어 교사가 학년, 문제 유형, 문법·어휘 주제, 난이도를 고르면 Claude가 시험지 형식의 영어 문제를 바로 만들어 주는 문제 은행입니다. 만든 문제를 고쳐서 저장하고, 골라 담아 정답지가 붙은 학습지로 복사하거나 파일로 내려받을 수 있습니다. 파란 펜과 시험지를 닮은 화면의 워크시트 생성기, 문제 출제 도구입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1426);--ink:light-dark(#141824,#e8ebf5);--mute:light-dark(#5b6275,#9aa2b8);
+--blue:light-dark(#1f3fcc,#7b93ff);--band:light-dark(#1f3fcc,#16205a);--bandink:#fff;
+--hl:light-dark(#ffe45c,#ffe45c);--line:light-dark(#d9dce6,#2b3354);--paper:light-dark(#fbfbf7,#151b33);--red:light-dark(#d1332b,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif KR",serif;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+header{background:var(--band);color:var(--bandink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-block:28px 0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:900}
+.sub{margin:8px 0 0;opacity:.85;font-size:16px}
+nav{display:flex;gap:4px;margin-top:22px;overflow-x:auto}
+nav button{border:0;background:transparent;color:var(--bandink);padding:12px 18px;min-height:44px;border-radius:10px 10px 0 0;font-weight:700;opacity:.8;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+nav .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--hl);color:#141824;font-size:13px}
+main.wrap{padding-block:28px 60px}
+.view[hidden]{display:none}
+.gen{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.gen{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:16px;position:sticky;top:16px}
+@media(max-width:860px){form{position:static}}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+label small{font-weight:400;color:var(--mute)}
+select,input,textarea{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+textarea{min-height:90px;resize:vertical;line-height:1.5}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1.5px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 12px;min-height:36px;font-size:14px}
+.chips button:hover{border-color:var(--blue)}
+.btn{border:0;border-radius:12px;min-height:48px;padding:10px 20px;font-weight:700;background:var(--blue);color:#fff}
+:root:not([data-theme=light]) .btn{color:light-dark(#fff,#0f1426)}
+:root:not([data-theme=light]) .btn.ghost{color:var(--blue)}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:wait}
+.paper{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,36px);min-height:420px}
+.paperhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
+.paperhead h2{font-size:clamp(22px,3vw,30px)}
+.meta{color:var(--mute);font-size:14px}
+.empty{color:var(--mute);text-align:center;padding:60px 10px}
+.empty h3{color:var(--ink);font-size:22px;margin-bottom:10px}
+.q{padding:22px 0;border-bottom:1px dashed var(--line);font-family:"Noto Serif KR",serif}
+.q:last-child{border-bottom:0}
+.qtop{display:flex;gap:10px;align-items:baseline}
+.qn{font-weight:900;font-size:20px;color:var(--blue);flex:none}
+.qt{font-weight:700;font-size:17px}
+.psg{margin:12px 0 0;padding:14px 16px;border:1.5px solid var(--ink);border-radius:4px;font-size:16px;line-height:1.75;white-space:pre-wrap}
+ol.ch{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+ol.ch li{display:flex;gap:8px;font-size:16px}
+ol.ch li b{flex:none;font-weight:500}
+.ans{margin-top:12px;padding:12px 14px;border-radius:8px;background:light-dark(#fff8cc,#2a2a18);font-family:"IBM Plex Sans KR",sans-serif;font-size:15px}
+.ans strong{color:var(--red)}
+.ans[hidden]{display:none}
+.qbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-family:"IBM Plex Sans KR",sans-serif}
+.tag{font-size:13px;padding:2px 10px;border-radius:12px;background:light-dark(#e9edff,#232c5c);color:var(--blue);font-family:"IBM Plex Sans KR",sans-serif;font-weight:500}
+[contenteditable]{border-radius:4px;outline-offset:2px}
+[contenteditable]:hover{background:light-dark(#f0f3ff,#1c2447)}
+.note{font-size:13px;color:var(--mute)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.toolbar input,.toolbar select{width:auto;flex:1 1 160px}
+.pick{display:flex;gap:12px;align-items:flex-start}
+.pick input{width:22px;height:22px;min-height:0;margin-top:4px;flex:none;accent-color:var(--blue)}
+.pick .q{flex:1}
+.status{margin:12px 0 0;font-size:14px;color:var(--mute);min-height:1.4em}
+.status.err{color:var(--red)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes r{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.ws{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.ws{grid-template-columns:minmax(0,1fr)}}
+.wsform{display:grid;gap:14px}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px}
+.check input{width:20px;height:20px;min-height:0;accent-color:var(--blue)}
+.key{margin-top:28px;padding-top:16px;border-top:2px solid var(--ink);font-size:15px}
+.key h3{font-size:18px;margin-bottom:8px}
+.key p{margin:4px 0}
+.nameline{display:flex;gap:24px;justify-content:flex-end;font-size:14px;color:var(--mute);margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>중학 영어 문제 은행</h1>
+    <p class="sub">조건을 고르면 시험지 형식의 문제가 바로 나옵니다. 고치고, 저장하고, 학습지로 묶으세요.</p>
+   </div>
+  </div>
+  <nav role="tablist">
+   <button role="tab" id="t-gen" aria-selected="true" data-v="gen">문제 만들기</button>
+   <button role="tab" id="t-bank" aria-selected="false" data-v="bank">내 문제 은행 <span class="n" id="bankN">0</span></button>
+   <button role="tab" id="t-ws" aria-selected="false" data-v="ws">학습지 만들기 <span class="n" id="pickN">0</span></button>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="view" id="v-gen">
+  <div class="gen">
+   <form id="f">
+    <div class="row2">
+     <label>학년
+      <select id="grade"><option>중1</option><option selected>중2</option><option>중3</option></select>
+     </label>
+     <label>난이도
+      <select id="diff"><option>쉬움</option><option selected>보통</option><option>어려움</option></select>
+     </label>
+    </div>
+    <label>문제 유형
+     <select id="type">
+      <option>문법 (어법상 알맞은/틀린 것 고르기)</option>
+      <option>어휘 (빈칸에 알맞은 단어)</option>
+      <option>독해 (주제·내용 일치)</option>
+      <option>대화문 (흐름에 맞는 응답)</option>
+      <option>문장 배열 (단어 순서대로 배열)</option>
+      <option>서술형 (조건에 맞게 영작)</option>
+     </select>
+    </label>
+    <label>주제 · 문법 포인트 <small>비워 두면 학년에 맞게 골라요</small>
+     <input id="topic" placeholder="예: 현재완료, to부정사, 환경 보호">
+    </label>
+    <div class="chips" id="chips"></div>
+    <div class="row2">
+     <label>문항 수
+      <select id="count"><option>3</option><option selected>5</option><option>8</option><option>10</option></select>
+     </label>
+     <label>형식
+      <select id="fmt"><option value="mc">5지선다</option><option value="sa">서술형·단답</option></select>
+     </label>
+    </div>
+    <label>교과서 본문이나 추가 요청 <small>선택</small>
+     <textarea id="extra" placeholder="수업에서 쓴 지문을 붙여 넣거나, '정답이 ③에 몰리지 않게', '단원 3 어휘 사용' 같은 요청을 적어 주세요."></textarea>
+    </label>
+    <button class="btn" id="go" type="submit">문제 만들기</button>
+    <p class="status" id="st" role="status"></p>
+   </form>
+
+   <div class="paper" id="out">
+    <div class="empty" id="empty">
+     <h3>아직 만든 문제가 없어요</h3>
+     <p>왼쪽에서 조건을 고르고 <b>문제 만들기</b>를 누르세요.<br>나온 문제는 글자를 눌러 바로 고칠 수 있어요.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="view" id="v-bank" hidden>
+  <div class="toolbar">
+   <input id="q" type="search" placeholder="문제 내용, 주제로 찾기">
+   <select id="fg"><option value="">모든 학년</option><option>중1</option><option>중2</option><option>중3</option></select>
+   <select id="ft"><option value="">모든 유형</option></select>
+   <button class="btn ghost sm" id="selAll">보이는 문제 모두 담기</button>
+  </div>
+  <p class="note" id="bankNote"></p>
+  <div class="paper" id="bankList"></div>
+ </section>
+
+ <section class="view" id="v-ws" hidden>
+  <div class="ws">
+   <div class="wsform">
+    <label>학습지 제목<input id="wsTitle" value="영어 학습지"></label>
+    <label>부제 <small>선택</small><input id="wsSub" placeholder="예: 2학년 3단원 형성평가"></label>
+    <label class="check"><input type="checkbox" id="wsKey" checked> 맨 뒤에 정답과 해설 붙이기</label>
+    <label class="check"><input type="checkbox" id="wsName" checked> 반 · 번호 · 이름 칸 넣기</label>
+    <button class="btn" id="dl">Word 파일로 저장</button>
+    <button class="btn ghost" id="cp">텍스트로 복사</button>
+    <button class="btn ghost sm" id="clr">담은 문제 비우기</button>
+    <p class="note">Word 파일은 한글(HWP)에서도 열 수 있어요. 문제 순서는 은행에서 담은 순서대로예요.</p>
+   </div>
+   <div class="paper" id="wsOut"></div>
+  </div>
+ </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NUM=['①','②','③','④','⑤'];
+const TYPES=[...$('#type').options].map(o=>o.text.split(' (')[0]);
+const SUGGEST={'중1':['be동사·일반동사','현재진행형','조동사 can/will','There is/are','비교급','과거시제'],
+'중2':['to부정사','동명사','현재완료','수동태','접속사 if/when','최상급'],
+'중3':['관계대명사','현재완료진행','가정법 과거','분사구문','간접의문문','관계부사']};
+
+let sample=null,db=null,uid=null;
+let gen=[];          // generated problems (not yet saved)
+let bank=[];         // saved problems
+let picked=[];       // ids for worksheet
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ---------- tabs ---------- */
+function show(v){
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+ if(v==='bank')renderBank();if(v==='ws')renderWs();
+ try{localStorage.setItem('epb-tab',v)}catch(e){}
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+
+/* ---------- chips ---------- */
+function chips(){$('#chips').innerHTML=SUGGEST[$('#grade').value].map(s=>`<button type="button">${esc(s)}</button>`).join('')}
+$('#grade').addEventListener('change',chips);
+$('#chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')$('#topic').value=e.target.textContent});
+chips();
+$('#ft').innerHTML+=TYPES.map(t=>`<option>${esc(t)}</option>`).join('');
+
+/* remember form */
+const FIELDS=['grade','diff','type','topic','count','fmt'];
+try{const s=JSON.parse(localStorage.getItem('epb-form')||'{}');FIELDS.forEach(k=>{if(s[k]!=null)$('#'+k).value=s[k]});chips()}catch(e){}
+function saveForm(){try{localStorage.setItem('epb-form',JSON.stringify(Object.fromEntries(FIELDS.map(k=>[k,$('#'+k).value]))))}catch(e){}}
+
+/* ---------- problem rendering ---------- */
+function qHTML(p,n,{edit=false,showAns=false,bar=''}={}){
+ const ce=edit?' contenteditable="plaintext-only" spellcheck="false"':'';
+ const ch=(p.choices||[]).length?`<ol class="ch">${p.choices.map((c,i)=>`<li><b>${NUM[i]||i+1}</b><span data-f="c${i}"${ce}>${esc(c)}</span></li>`).join('')}</ol>`:'';
+ return `<div class="q" data-id="${esc(p.id)}">
+  <div class="qtop"><span class="qn">${n}.</span><span class="qt" data-f="question"${ce}>${esc(p.question)}</span></div>
+  ${p.passage?`<div class="psg" data-f="passage"${ce}>${esc(p.passage)}</div>`:''}
+  ${ch}
+  <div class="ans" ${showAns?'':'hidden'}><div>정답: <strong data-f="answer"${ce}>${esc(p.answer)}</strong></div><div data-f="explanation"${ce}>${esc(p.explanation)}</div></div>
+  <div class="qbar"><span class="tag">${esc(p.grade)} · ${esc(p.type)}${p.topic?' · '+esc(p.topic):''} · ${esc(p.diff)}</span>${bar}</div>
+ </div>`;
+}
+function readEdits(el,p){
+ const g=f=>el.querySelector(`[data-f="${f}"]`)?.textContent;
+ const o={...p,question:g('question')??p.question,answer:g('answer')??p.answer,explanation:g('explanation')??p.explanation};
+ if(p.passage)o.passage=g('passage')??p.passage;
+ o.choices=(p.choices||[]).map((c,i)=>g('c'+i)??c);
+ return o;
+}
+
+/* ---------- generate ---------- */
+function prompt(o){
+ return `당신은 한국 중학교 영어 교사를 돕는 출제 위원입니다. 2022 개정 교육과정 기준 ${o.grade} 수준의 영어 문제 ${o.count}개를 만드세요.
+
+조건
+- 문제 유형: ${o.type}
+- 주제/문법 포인트: ${o.topic||'해당 학년에서 자주 다루는 내용 중 하나를 골라 일관되게'}
+- 난이도: ${o.diff}
+- 형식: ${o.fmt==='mc'?'5지선다 객관식 (보기 정확히 5개, 정답은 하나)':'서술형 또는 단답형 (보기 없음)'}
+${o.extra?`- 교사의 추가 요청/참고 자료:\n"""\n${o.extra}\n"""`:''}
+
+출제 원칙
+- 발문(question)은 한국 중학교 시험지처럼 한국어로 씁니다. 예: "다음 빈칸에 들어갈 말로 가장 알맞은 것은?", "다음 중 어법상 어색한 것은?"
+- 영어 문장·지문·대화는 passage에 넣습니다 (필요 없으면 빈 문자열). 대화는 "A: ... \\nB: ..." 형식, 빈칸은 ______ 로 표시합니다.
+- 어휘는 해당 학년 교과서 수준을 넘지 않게 하고, 문장은 자연스러운 영어로 씁니다.
+- 객관식이면 정답 번호가 한쪽에 몰리지 않게 섞고, 오답 보기도 그럴듯하게 만듭니다. answer는 "③ goes"처럼 번호와 내용을 함께 씁니다.
+- 서술형이면 answer에 모범 답안, 채점 기준이 필요하면 explanation에 적습니다.
+- explanation은 학생이 이해할 수 있게 한국어로 1~3문장으로 씁니다.
+- 내기 전에 각 문제의 정답이 유일하고 맞는지 스스로 검토하세요.
+
+다음 JSON만 출력하세요:
+{"problems":[{"question":"","passage":"","choices":["","","","",""],"answer":"","explanation":""}]}
+서술형이면 choices는 빈 배열 []로 둡니다.`;
+}
+
+let busy=false;
+$('#f').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(busy)return;
+ if(!sample){setSt('지금 이 화면에서는 문제 생성을 쓸 수 없어요. claude.ai에 로그인한 상태로 이 페이지를 열어 주세요.',1);return}
+ saveForm();
+ const o={grade:$('#grade').value,diff:$('#diff').value,type:$('#type').value,topic:$('#topic').value.trim(),count:+$('#count').value,fmt:$('#fmt').value,extra:$('#extra').value.trim()};
+ busy=true;$('#go').disabled=true;$('#go').innerHTML='<span class="spin"></span>만드는 중…';
+ setSt(`${o.grade} ${o.type.split(' (')[0]} 문제 ${o.count}개를 만들고 있어요. 10~30초쯤 걸려요.`);
+ try{
+  const r=await sample.json(prompt(o),{modelTier:'default',cache:false});
+  const list=(r&&r.problems)||[];
+  if(!list.length)throw {message:'문제를 받지 못했어요.'};
+  const tname=o.type.split(' (')[0];
+  gen=list.map(p=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+   grade:o.grade,type:tname,topic:o.topic,diff:o.diff,
+   question:String(p.question||''),passage:String(p.passage||''),
+   choices:Array.isArray(p.choices)?p.choices.slice(0,5).map(String):[],
+   answer:String(p.answer||''),explanation:String(p.explanation||'')}));
+  renderGen();setSt(`${gen.length}문항을 만들었어요. 글자를 눌러 고친 뒤 저장하세요.`);
+ }catch(err){
+  setSt(err&&err.code==='rate_limited'?'잠시 요청이 많아요. 1분쯤 뒤에 다시 눌러 주세요.':err&&err.code==='not_granted'?'Claude 사용 허락이 필요해요. 다시 누르면 허락 창이 뜰 거예요.':'문제를 만들지 못했어요. 다시 한 번 눌러 주세요.',1);
+ }finally{busy=false;$('#go').disabled=false;$('#go').textContent='문제 만들기'}
+});
+function setSt(m,err){const s=$('#st');s.textContent=m;s.classList.toggle('err',!!err)}
+
+function renderGen(){
+ const out=$('#out');
+ if(!gen.length){out.innerHTML='<div class="empty"><h3>아직 만든 문제가 없어요</h3><p>왼쪽에서 조건을 고르고 <b>문제 만들기</b>를 누르세요.</p></div>';return}
+ const g=gen[0];
+ out.innerHTML=`<div class="paperhead"><div><h2>${esc(g.grade)} ${esc(g.type)}</h2><div class="meta">${esc(g.topic||'주제 자동')} · ${esc(g.diff)} · ${gen.length}문항</div></div>
+  <div class="qbar"><button class="btn ghost sm" data-a="toggle">정답 보기</button><button class="btn sm" data-a="saveAll">모두 저장</button></div></div>`+
+  gen.map((p,i)=>qHTML(p,i+1,{edit:true,bar:`<button class="btn ghost sm" data-a="save" data-i="${i}">저장</button><button class="btn ghost sm" data-a="drop" data-i="${i}">빼기</button>`})).join('');
+}
+$('#out').addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;
+ const a=b.dataset.a;
+ if(a==='toggle'){const on=b.textContent==='정답 보기';$('#out').querySelectorAll('.ans').forEach(x=>x.hidden=!on);b.textContent=on?'정답 숨기기':'정답 보기';return}
+ const qs=[...$('#out').querySelectorAll('.q')];
+ const sync=()=>{gen=gen.map((p,i)=>readEdits(qs[i],p))};
+ if(a==='drop'){sync();gen.splice(+b.dataset.i,1);renderGen();return}
+ if(a==='save'){sync();const p=gen.splice(+b.dataset.i,1)[0];await addBank([p]);renderGen();toast('문제 은행에 저장했어요')}
+ if(a==='saveAll'){sync();const n=gen.length;await addBank(gen);gen=[];renderGen();toast(`${n}문항을 저장했어요`)}
+});
+
+/* ---------- storage ---------- */
+const LKEY='epb-bank';
+function localLoad(){try{return JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){return[]}}
+function localSave(){try{localStorage.setItem(LKEY,JSON.stringify(bank))}catch(e){}}
+async function addBank(list){
+ const now=Date.now();
+ list=list.map((p,i)=>({...p,createdAt:now+i}));
+ bank=[...list,...bank].sort((a,b)=>b.createdAt-a.createdAt);
+ counts();
+ if(db&&uid){for(const p of list){try{await db.doc(`data/users/${uid}/${p.id}`).set(p)}catch(e){toast('저장 중 문제가 생겼어요');}}}
+ else localSave();
+}
+async function delBank(id){
+ bank=bank.filter(p=>p.id!==id);picked=picked.filter(x=>x!==id);savePicked();counts();
+ if(db&&uid){try{await db.doc(`data/users/${uid}/${id}`).delete()}catch(e){}}else localSave();
+}
+async function updBank(p){
+ bank=bank.map(x=>x.id===p.id?p:x);
+ if(db&&uid){try{await db.doc(`data/users/${uid}/${p.id}`).set(p)}catch(e){}}else localSave();
+}
+function savePicked(){try{localStorage.setItem('epb-picked',JSON.stringify(picked))}catch(e){}}
+try{picked=JSON.parse(localStorage.getItem('epb-picked')||'[]')}catch(e){}
+function counts(){$('#bankN').textContent=bank.length;picked=picked.filter(id=>bank.some(p=>p.id===id));$('#pickN').textContent=picked.length}
+
+/* ---------- bank view ---------- */
+function filtered(){
+ const q=$('#q').value.trim().toLowerCase(),g=$('#fg').value,t=$('#ft').value;
+ return bank.filter(p=>(!g||p.grade===g)&&(!t||p.type===t)&&(!q||[p.question,p.passage,p.topic,...(p.choices||[])].join(' ').toLowerCase().includes(q)));
+}
+function renderBank(){
+ const list=filtered(),el=$('#bankList');
+ $('#bankNote').textContent=db&&uid?'저장한 문제는 내 계정에 보관돼서 다른 기기에서도 보여요. 다른 사람은 볼 수 없어요.':'지금은 이 브라우저에만 저장돼요.';
+ if(!bank.length){el.innerHTML='<div class="empty"><h3>문제 은행이 비어 있어요</h3><p><b>문제 만들기</b>에서 문제를 만들고 저장하면 여기에 쌓여요.</p></div>';return}
+ if(!list.length){el.innerHTML='<div class="empty"><p>조건에 맞는 문제가 없어요.</p></div>';return}
+ el.innerHTML=list.map((p,i)=>`<div class="pick"><input type="checkbox" aria-label="학습지에 담기" data-id="${esc(p.id)}" ${picked.includes(p.id)?'checked':''}>${qHTML(p,i+1,{edit:true,bar:`<button class="btn ghost sm" data-a="ans">정답</button><button class="btn ghost sm" data-a="keep">수정 저장</button><button class="btn ghost sm" data-a="del">삭제</button>`})}</div>`).join('');
+}
+['#q','#fg','#ft'].forEach(s=>$(s).addEventListener('input',renderBank));
+$('#bankList').addEventListener('change',e=>{
+ const c=e.target;if(c.type!=='checkbox')return;
+ picked=c.checked?[...picked.filter(x=>x!==c.dataset.id),c.dataset.id]:picked.filter(x=>x!==c.dataset.id);
+ savePicked();counts();
+});
+$('#bankList').addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-a]');if(!b)return;
+ const q=b.closest('.q'),id=q.dataset.id,p=bank.find(x=>x.id===id);if(!p)return;
+ if(b.dataset.a==='ans'){const a=q.querySelector('.ans');a.hidden=!a.hidden}
+ if(b.dataset.a==='keep'){await updBank(readEdits(q,p));toast('고친 내용을 저장했어요')}
+ if(b.dataset.a==='del'){
+  if(b.dataset.sure){await delBank(id);renderBank();toast('삭제했어요')}
+  else{b.dataset.sure=1;b.textContent='정말 삭제';b.style.color='var(--red)';b.style.borderColor='var(--red)';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='삭제';b.style.color='';b.style.borderColor=''}},3000)}
+ }
+});
+$('#selAll').addEventListener('click',()=>{filtered().forEach(p=>{if(!picked.includes(p.id))picked.push(p.id)});savePicked();counts();renderBank();toast(`${picked.length}문항을 담았어요`)});
+
+/* ---------- worksheet ---------- */
+function wsItems(){return picked.map(id=>bank.find(p=>p.id===id)).filter(Boolean)}
+function renderWs(){
+ const items=wsItems(),el=$('#wsOut');
+ if(!items.length){el.innerHTML='<div class="empty"><h3>담은 문제가 없어요</h3><p><b>내 문제 은행</b>에서 문제 왼쪽 칸을 체크해 담으세요.</p></div>';return}
+ el.innerHTML=`<div class="paperhead" style="display:block"><h2>${esc($('#wsTitle').value)}</h2>${$('#wsSub').value?`<div class="meta">${esc($('#wsSub').value)}</div>`:''}
+  ${$('#wsName').checked?'<div class="nameline"><span>___학년 ___반 ___번</span><span>이름: ____________</span></div>':''}</div>`+
+  items.map((p,i)=>qHTML(p,i+1)).join('')+
+  ($('#wsKey').checked?`<div class="key"><h3>정답과 해설</h3>${items.map((p,i)=>`<p><b>${i+1}.</b> ${esc(p.answer)} — ${esc(p.explanation)}</p>`).join('')}</div>`:'');
+}
+['#wsTitle','#wsSub','#wsKey','#wsName'].forEach(s=>$(s).addEventListener('input',renderWs));
+$('#clr').addEventListener('click',()=>{picked=[];savePicked();counts();renderWs()});
+
+function wsText(){
+ const items=wsItems();let t=$('#wsTitle').value+'\n';
+ if($('#wsSub').value)t+=$('#wsSub').value+'\n';
+ if($('#wsName').checked)t+='___학년 ___반 ___번  이름: ____________\n';
+ t+='\n';
+ items.forEach((p,i)=>{t+=`${i+1}. ${p.question}\n`;if(p.passage)t+=p.passage+'\n';(p.choices||[]).forEach((c,j)=>t+=`  ${NUM[j]} ${c}\n`);t+='\n'});
+ if($('#wsKey').checked){t+='[정답과 해설]\n';items.forEach((p,i)=>t+=`${i+1}. ${p.answer} — ${p.explanation}\n`)}
+ return t;
+}
+$('#cp').addEventListener('click',async()=>{
+ if(!wsItems().length){toast('먼저 문제를 담아 주세요');return}
+ try{await navigator.clipboard.writeText(wsText());toast('복사했어요. 한글이나 Word에 붙여 넣으세요')}catch(e){toast('복사하지 못했어요')}
+});
+function wsDoc(){
+ const items=wsItems();
+ const body=items.map((p,i)=>`<div style="margin:0 0 18pt;page-break-inside:avoid"><p style="margin:0 0 6pt"><b>${i+1}. ${esc(p.question)}</b></p>${p.passage?`<div style="border:1px solid #000;padding:8pt;margin:0 0 6pt;white-space:pre-wrap">${esc(p.passage).replace(/\n/g,'<br>')}</div>`:''}${(p.choices||[]).map((c,j)=>`<p style="margin:0 0 2pt 12pt">${NUM[j]} ${esc(c)}</p>`).join('')}</div>`).join('');
+ const key=$('#wsKey').checked?`<br style="page-break-before:always"><h2>정답과 해설</h2>${items.map((p,i)=>`<p><b>${i+1}.</b> ${esc(p.answer)} — ${esc(p.explanation)}</p>`).join('')}`:'';
+ return `<html><head><meta charset="utf-8"><title>${esc($('#wsTitle').value)}</title><style>body{font-family:'맑은 고딕','Malgun Gothic',sans-serif;font-size:11pt;line-height:1.6}h1{font-size:18pt;margin:0}</style></head><body><h1>${esc($('#wsTitle').value)}</h1>${$('#wsSub').value?`<p>${esc($('#wsSub').value)}</p>`:''}${$('#wsName').checked?'<p style="text-align:right">___학년 ___반 ___번 &nbsp; 이름: ____________</p>':''}<hr>${body}${key}</body></html>`;
+}
+$('#dl').addEventListener('click',async()=>{
+ if(!wsItems().length){toast('먼저 문제를 담아 주세요');return}
+ const d=await claude.use('downloads').catch(()=>null);
+ if(!d){toast('여기서는 파일 저장이 안 돼요. 텍스트로 복사를 써 주세요');return}
+ try{await d.save({filename:($('#wsTitle').value||'학습지').replace(/[\\/:*?"<>|]/g,'')+'.doc',data:new Blob(['﻿'+wsDoc()],{type:'application/msword'})});toast('파일을 저장했어요')}catch(e){toast('저장을 취소했어요')}
+});
+
+/* ---------- boot ---------- */
+bank=localLoad();counts();
+try{const t=localStorage.getItem('epb-tab');if(t&&t!=='gen')show(t)}catch(e){}
+
+(async()=>{
+ try{sample=await claude.use('sample')}catch(e){}
+ if(!sample)setSt('문제 생성은 claude.ai에 로그인한 상태에서 쓸 수 있어요.',1);
+})();
+(async()=>{
+ try{
+  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!d||!u)return;
+  const id=await u.id();if(!id)return;
+  const snap=await Promise.race([d.collection('data/users/'+id).get(),new Promise((_,j)=>setTimeout(()=>j('timeout'),10000))]);
+  db=d;uid=id;
+  const remote=snap.docs.map(s=>({...s.data()}));
+  // move anything saved only in this browser into the account
+  const local=localLoad().filter(p=>!remote.some(r=>r.id===p.id));
+  for(const p of local){try{await d.doc(`data/users/${id}/${p.id}`).set(p);remote.push(p)}catch(e){}}
+  if(local.length)try{localStorage.removeItem(LKEY)}catch(e){}
+  bank=remote.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));counts();
+  if(!$('#v-bank').hidden)renderBank();if(!$('#v-ws').hidden)renderWs();
+ }catch(e){}
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>guide demos</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
+<style>
+ body{margin:0;background:#17171c;color:#ececef;font-family:"Pretendard Variable",Pretendard,sans-serif}
+ .col{max-width:712px;margin:24px auto;padding:24px;background:#202027;border-radius:24px}
+ .slot{margin:12px 0 28px 46px}
+ @media(max-width:600px){.col{padding:16px}.slot{margin-left:0}}
+</style></head>
+<body><div class="col" id="col"></div>
+<script>
+ const want=new URLSearchParams(location.search).get('d');
+ for(const [k,l] of [['pick','지문 고르기'],['types','문제 유형 고르기'],['send','요청문 보내기'],['paste','답 붙여 넣기'],['edit','확인하고 고치기'],['print','학습지 출력']]){
+  if(want&&want!==k)continue;const d=document.createElement('div');d.className='slot';d.id='d-'+k;d.dataset.demo=k;d.dataset.label=l;document.getElementById('col').append(d)}
+</script>
+<script type="module" src="/src/mount.tsx"></script>
+</body></html>

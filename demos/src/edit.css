@@ -1,0 +1,40 @@
+/* the tool's sheet: one question, its choices, its answer toggle */
+.ed .ed-win { left: 24px; top: 24px; width: 700px; height: 460px; }
+.ed .ed-body { padding: 18px 20px; }
+.ed .ed-paper { width: 520px; padding: 18px 22px 0; border-radius: 16px; background: var(--ss-surface); font-family: 'Noto Serif KR', serif; }
+.ed .ed-q { display: flex; gap: 8px; align-items: baseline; height: 24px; line-height: 24px; }
+.ed .ed-qn { color: var(--ss-text-strong); font-size: 16px; font-weight: 900; }
+.ed .ed-qt { color: var(--ss-text-strong); font-size: 15px; font-weight: 700; font-family: inherit; }
+.ed .ed-chs { list-style: none; margin: 12px 0 0; padding: 0 0 0 22px; display: grid; gap: 4px; }
+.ed .ed-ch { display: flex; gap: 8px; align-items: center; height: 26px; line-height: 26px; color: var(--ss-text); font-size: 14px; }
+.ed .ed-n { flex: none; width: 16px; height: 26px; }
+.ed .ed-ct { font-family: inherit; font-size: 14px; color: var(--ss-text); }
+
+/* the editable choice: hover tint, selection, then the typed words */
+.ed .ed-edit { display: inline-flex; align-items: center; display: inline-grid; grid-template-areas: 'slot'; height: 24px; line-height: 24px; margin-left: -4px; padding: 0 4px; border-radius: 4px; transition: background-color 0.2s, box-shadow 0.2s; }
+.ed .ed-edit[data-state='sel'], .ed .ed-edit[data-state='typing'] { background: var(--ss-accent-soft); box-shadow: inset 0 0 0 1px var(--ss-accent); }
+.ed .ed-old, .ed .ed-new { grid-area: slot; justify-self: start; }
+.ed .ed-old { border-radius: 2px; opacity: 0; transition: background-color 0.15s, opacity 0.08s; }
+.ed .ed-old[data-on] { opacity: 1; }
+.ed .ed-edit[data-state='sel'] .ed-old { background: rgba(59, 130, 246, 0.55); color: #fff; }
+.ed .ed-new { display: inline-flex; align-items: center; color: var(--ss-text-strong); }
+.ed .ed-caret { width: 1.5px; height: 16px; margin-left: 1px; background: var(--ss-accent-text); opacity: 0; }
+.ed .ed-caret[data-on] { opacity: 1; }
+
+.ed .ed-bar { display: flex; margin-top: 12px; padding-bottom: 14px; font-family: var(--ss-font); }
+.ed .ed-rev.ss-button { height: 32px; }
+.ed .ed-ans { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 16px; align-items: center; margin-bottom: 18px; padding: 14px 16px; border-radius: 12px; background: #2e2b24; font-family: var(--ss-font); }
+.ed .ed-al { color: var(--ss-text-faint); font-size: 12px; font-weight: 600; }
+.ed .ed-av { color: #d9b86c; font-size: 16px; font-weight: 700; line-height: 1; }
+.ed .ed-ex { display: grid; gap: 9px; }
+
+/* phone column: a tighter sheet so the window stays wider than tall */
+.ed .ss-stage[data-layout='compact'] .ed-win { left: 16px; top: 16px; width: 400px; height: 400px; }
+.ed .ss-stage[data-layout='compact'] .ed-body { padding: 10px 12px; }
+.ed .ss-stage[data-layout='compact'] .ed-paper { width: 320px; padding: 12px 14px 0; }
+.ed .ss-stage[data-layout='compact'] .ed-chs { margin-top: 8px; padding-left: 14px; gap: 2px; }
+.ed .ss-stage[data-layout='compact'] .ed-ch { height: 22px; line-height: 22px; }
+.ed .ss-stage[data-layout='compact'] .ed-n { height: 22px; }
+.ed .ss-stage[data-layout='compact'] .ed-bar { margin-top: 8px; padding-bottom: 10px; }
+.ed .ss-stage[data-layout='compact'] .ed-ans { margin-bottom: 12px; padding: 10px 14px; gap: 8px 14px; }
+.ed .ss-stage[data-layout='compact'] .ed-ex .ss-bar:last-child { display: none; }

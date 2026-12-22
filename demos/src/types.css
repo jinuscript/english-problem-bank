@@ -1,0 +1,22 @@
+/* pinned, bottom bleed: the page column with the sticky button whole */
+.ty .ty-win { left: 24px; top: 24px; width: 700px; height: 360px; }
+.ty .ty-body { padding: 18px 20px; display: grid; gap: 14px; align-content: start; }
+.ty .ty-head { display: flex; align-items: center; gap: 12px; }
+.ty .ty-ctx { margin-left: 6px; display: inline-flex; align-items: center; gap: 8px; }
+.ty .ty-ctxt { color: var(--ss-text); font-size: 12.5px; font-weight: 600; }
+.ty .ty-group { display: grid; gap: 8px; }
+.ty .ty-lbl { color: var(--ss-text); font-size: 12px; font-weight: 600; }
+.ty .ty-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ty .ty-var { display: flex; gap: 10px; align-items: flex-start; padding: 14px; border-radius: 14px; background: var(--ss-surface); }
+.ty .ty-varl { display: grid; gap: 9px; padding-top: 4px; }
+.ty .ty-nav { display: flex; gap: 8px; margin-top: 2px; }
+.ty .ty-go.ss-button { flex: none; width: 230px; }
+
+/* phone column: the same column, chips wrapping, the button whole */
+.ty .ss-stage[data-layout='compact'] .ty-win { left: 16px; top: 16px; width: 420px; height: 360px; }
+.ty .ss-stage[data-layout='compact'] .ty-body { padding: 16px; gap: 12px; }
+.ty .ss-stage[data-layout='compact'] .ty-ctx { display: none; }
+.ty .ss-stage[data-layout='compact'] .ty-var { display: none; }
+.ty .ss-stage[data-layout='compact'] .ty-go.ss-button { width: 230px; }
+.ty .ss-stage[data-layout='compact'] .ty-prev { display: none; }
+.ty .ty-prev.ss-button { height: 40px; border-radius: 12px; }
