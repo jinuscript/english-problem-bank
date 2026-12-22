@@ -3,3 +3,4 @@ demos/node_modules
 demos/.vite/
 .DS_Store
 .claude/settings.local.json
+deploy/
