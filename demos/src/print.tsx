@@ -45,7 +45,7 @@ export default function Print() {
         <>
           <Window title={TOOL} className="g-win pr-win" receded={s.printed}>
             <div className="pr-body" data-target="sheet">
-              <Text className="g-h">The Talent Show 시험지</Text>
+              <Text className="g-h">Life in Space 시험지</Text>
               <div className="pr-acts">
                 <Button className="g-btn2">정답 모두 보기</Button>
                 <Button className="g-btn pr-print" data-target="print" icon={<PrintIcon size={14} strokeWidth={2} />}>학습지 출력</Button>
@@ -78,7 +78,7 @@ export default function Print() {
             </div>
           </Popover>
           <div className="pr-page" data-on={s.printed || undefined} aria-hidden={!s.printed}>
-            <Text className="pr-pt">The Talent Show</Text>
+            <Text className="pr-pt">Life in Space</Text>
             <div className="pr-name"><Bar w={44} h={5} /><Bar w={44} h={5} /></div>
             {[0, 1].map((i) => (
               <div key={i} className="pr-pq">

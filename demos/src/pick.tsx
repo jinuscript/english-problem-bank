@@ -13,9 +13,9 @@ const initial: S = { open: false, chosen: false }
 const poster: S = { open: true, chosen: false }
 
 const CARDS = [
-  { kind: '본문', title: 'My New School' },
-  { kind: '대화문', title: 'Weekend Plans' },
-  { kind: '대화문', title: 'The Talent Show', focus: '조동사 can', target: 'card' },
+  { kind: '본문', title: 'The Smiling Axolotl' },
+  { kind: '본문', title: 'The Last Ten Seconds' },
+  { kind: '대화문', title: 'Life in Space', focus: '조동사 can', target: 'card' },
 ] as const
 
 async function script(a: Act<S>) {
@@ -69,7 +69,7 @@ export default function Pick() {
           </Window>
           <Popover show={s.open} origin="center" className="pk-dlg">
             <Badges kind="대화문" grade="중1" />
-            <Text className="pk-dt">The Talent Show</Text>
+            <Text className="pk-dt">Life in Space</Text>
             <Text className="pk-f">조동사 can</Text>
             <div className="pk-lines">
               <Bar w="100%" h={6} /><Bar w="92%" h={6} /><Bar w="64%" h={6} />

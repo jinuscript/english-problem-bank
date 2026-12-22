@@ -39,7 +39,7 @@ export default function Types() {
             <div className="ty-body">
               <div className="ty-head">
                 <Text className="g-h">어떤 문제를 낼까요?</Text>
-                <span className="ty-ctx"><Badges kind="대화문" grade="중1" /><Text className="ty-ctxt">The Talent Show</Text></span>
+                <span className="ty-ctx"><Badges kind="대화문" grade="중1" /><Text className="ty-ctxt">Life in Space</Text></span>
               </div>
               <div className="ty-group">
                 <Text className="ty-lbl">읽기 객관식</Text>
