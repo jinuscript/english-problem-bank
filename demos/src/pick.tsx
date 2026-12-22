@@ -14,7 +14,7 @@ const poster: S = { open: true, chosen: false }
 
 const CARDS = [
   { kind: '본문', title: 'The Smiling Axolotl' },
-  { kind: '본문', title: 'The Last Ten Seconds' },
+  { kind: '본문', title: 'The Stone Giants' },
   { kind: '대화문', title: 'Life in Space', focus: '조동사 can', target: 'card' },
 ] as const
 

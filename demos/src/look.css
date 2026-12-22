@@ -48,8 +48,8 @@
 .g .g-k, .g .g-gr { font-size: 10.5px; font-weight: 600; line-height: 1; padding: 4px 6px; border-radius: 6px; }
 .g .g-k { color: #cdbfff; background: #463d6f; }
 .g .g-k[data-k="대화문"] { color: #ffb196; background: #593a2f; }
-.g .g-gr { color: #f2cd55; box-shadow: inset 0 0 0 1.25px color-mix(in srgb, #f2cd55 70%, transparent); }
-.g .g-gr[data-g="중2"] { color: #86d78f; box-shadow: inset 0 0 0 1.25px color-mix(in srgb, #86d78f 70%, transparent); }
+.g .g-gr { color: #f2cd55; background: color-mix(in srgb, #f2cd55 16%, transparent); }
+.g .g-gr[data-g="중2"] { color: #86d78f; background: color-mix(in srgb, #86d78f 16%, transparent); }
 
 /* type chips: the tool's toggles, with their check disc */
 .g .g-chip { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 9px; border-radius: 10px; background: var(--ss-raised); color: var(--ss-text-strong); font-size: 12.5px; font-weight: 500; white-space: nowrap; flex: none; transition: background 0.15s, box-shadow 0.15s; }
