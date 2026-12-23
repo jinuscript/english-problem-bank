@@ -4,3 +4,4 @@ demos/.vite/
 .DS_Store
 .claude/settings.local.json
 deploy/
+.claude/skills/stageshow
