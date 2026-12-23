@@ -18,7 +18,7 @@
 --ink:#ececef;--mute:#9e9ea6;
 --pri:#3b82f6;--pri-d:#2f71e0;--pri-soft:#1f2d47;--pri-ink:#82b1ff;--on:#ffffff;
 --hl:#d9b86c;--hl-soft:#2e2b24;--err:#f28b8b;
---k-txt:#cdbfff;--k-txt-bg:#463d6f;--k-dlg:#ffb196;--k-dlg-bg:#593a2f;--k-cls:#f4a9c9;--k-cls-bg:#5a2f46;
+--k-txt:#cdbfff;--k-txt-bg:#463d6f;--k-dlg:#ffb196;--k-dlg-bg:#593a2f;
 --g1:#f2cd55;--g2:#86d78f;--g3:#62b8f5;
 --paper:#1c1c22;
 --chk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.2l3.7 3.7 7.3-7.6' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -148,7 +148,7 @@ textarea{min-height:150px;resize:vertical;line-height:1.6}
 .ddb svg{flex:none;opacity:.8;transition:transform .15s}
 .ddb[aria-expanded=true] svg{transform:rotate(180deg)}
 .ddl[data-t]::before,.ddl[data-k]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--tc,var(--kc))}
-.ddl[data-k="본문"]{--kc:var(--k-txt)}.ddl[data-k="대화문"]{--kc:var(--k-dlg)}.ddl[data-k="고전"]{--kc:var(--k-cls)}
+.ddl[data-k="본문"]{--kc:var(--k-txt)}.ddl[data-k="대화문"]{--kc:var(--k-dlg)}
 .ddp{position:absolute;top:calc(100% + 6px);right:0;z-index:30;min-width:180px;padding:6px;border-radius:16px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--line-2),0 18px 40px rgba(0,0,0,.45)}
 .ddp .kf,.ddp .tf{display:grid;gap:2px;padding:0;background:transparent;border-radius:0}
 .ddp .kf button,.ddp .tf button{display:flex;align-items:center;width:100%;text-align:start;padding:8px 12px;min-height:40px}
@@ -158,7 +158,7 @@ textarea{min-height:150px;resize:vertical;line-height:1.6}
 .ddp button:focus-visible{outline:2px solid var(--pri);outline-offset:-2px}
 /* 주제 배지: 주제마다 색, 옅은 바탕. 모양은 종류·학년 배지와 같은 네모 */
 [data-t="스포츠"]{--tc:#ffa94d}[data-t="역사"]{--tc:#d8b48a}[data-t="과학"]{--tc:#5fe0c4}[data-t="우주"]{--tc:#a5b4fc}
-[data-t="동물"]{--tc:#a9e34b}[data-t="음식"]{--tc:#ff8787}[data-t="발명·기술"]{--tc:#66c7ff}[data-t="미스터리"]{--tc:#e599f7}
+[data-t="동물"]{--tc:#a9e34b}[data-t="음식"]{--tc:#ff8787}[data-t="발명·기술"]{--tc:#66c7ff}[data-t="미스터리"]{--tc:#e599f7}[data-t="고전"]{--tc:#f7a1b5}
 .tp{flex:none;font-size:12.5px;font-weight:600;line-height:1;padding:5px 9px;border-radius:8px;white-space:nowrap;color:var(--tc,var(--mute));background:color-mix(in srgb,var(--tc,var(--mute)) 16%,transparent)}
 .tf button[data-t]:not([data-t="all"])::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--tc)}
 .srch{position:relative;flex:1 1 200px;max-width:380px}
@@ -208,10 +208,8 @@ textarea{min-height:150px;resize:vertical;line-height:1.6}
 .pc-art{display:flex;align-items:center;gap:8px;min-height:24px}
 .kd{flex:none;font-size:12.5px;font-weight:600;line-height:1;padding:5px 9px;border-radius:8px;color:var(--k-txt);background:var(--k-txt-bg)}
 .kd.dlg{color:var(--k-dlg);background:var(--k-dlg-bg)}
-.kd.cls{color:var(--k-cls);background:var(--k-cls-bg)}
-.kf button[data-k="본문"]::before,.kf button[data-k="대화문"]::before,.kf button[data-k="고전"]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--k-txt)}
+.kf button[data-k="본문"]::before,.kf button[data-k="대화문"]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--k-txt)}
 .kf button[data-k="대화문"]::before{background:var(--k-dlg)}
-.kf button[data-k="고전"]::before{background:var(--k-cls)}
 .pc .stamp{margin-left:auto;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-2);font-size:0;display:grid;place-items:center;flex:none;transition:background .15s,box-shadow .15s}
 .pc[aria-pressed=true] .stamp{background:var(--pri);box-shadow:none}
 .pc[aria-pressed=true] .stamp{background:var(--pri) var(--chk) center/100% no-repeat}
@@ -448,7 +446,7 @@ dialog h2{font-size:22px;margin-bottom:20px}
   <div class="s1tools" id="s1tools">
    <div class="grades" id="grades" role="group" aria-label="학년"></div>
    <div class="dd" id="ddK"><button class="ddb" type="button" aria-expanded="false" aria-controls="ddKp"><span class="ddl"></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="ddp" id="ddKp" hidden><div class="kf" id="kf" role="group" aria-label="지문 종류"><button data-k="all" aria-pressed="true">모든 종류</button><button data-k="본문" aria-pressed="false">본문</button><button data-k="대화문" aria-pressed="false">대화문</button><button data-k="고전" aria-pressed="false">고전</button></div></div></div>
+    <div class="ddp" id="ddKp" hidden><div class="kf" id="kf" role="group" aria-label="지문 종류"><button data-k="all" aria-pressed="true">모든 종류</button><button data-k="본문" aria-pressed="false">본문</button><button data-k="대화문" aria-pressed="false">대화문</button></div></div></div>
    <div class="dd" id="ddT"><button class="ddb" type="button" aria-expanded="false" aria-controls="ddTp"><span class="ddl"></span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="ddp" id="ddTp" hidden><div class="tf" id="tf" role="group" aria-label="주제"></div></div></div>
   </div>
@@ -530,7 +528,7 @@ dialog h2{font-size:22px;margin-bottom:20px}
   <h2 id="hGp" tabindex="-1">사용 방법</h2>
   <p class="hdesc">준비된 교과서 수준 지문 하나로 읽기·쓰기 시험지 한 세트를 만들어요. 문제는 평소 쓰는 AI가 만들고, 이 도구는 요청문을 써 주고 받은 답을 시험지로 정리해요. 무료이고 가입도 필요 없어요.</p>
   <ol class="gsteps">
-   <li><h3>지문 고르기</h3><p>학년·종류(본문·대화문·고전)·주제(스포츠·우주·동물 등)로 좁히거나, 제목·문법으로 검색하세요. 카드를 누르면 지문 전체를 미리 볼 수 있고, <b>이 지문으로 만들기</b>를 누르면 다음 단계로 가요.</p><div class="gdemo" data-demo="pick" data-label="지문 고르기"></div></li>
+   <li><h3>지문 고르기</h3><p>학년·종류(본문·대화문)·주제(스포츠·우주·고전 등)로 좁히거나, 제목·문법으로 검색하세요. 카드를 누르면 지문 전체를 미리 볼 수 있고, <b>이 지문으로 만들기</b>를 누르면 다음 단계로 가요.</p><div class="gdemo" data-demo="pick" data-label="지문 고르기"></div></li>
    <li><h3>문제 유형 고르기</h3><p>낼 읽기·쓰기 유형을 고르세요. 고른 유형마다 한 문항씩 나와요. <b>변형 지문으로 출제</b>를 켜 두면 내용은 같고 표현만 바꾼 지문으로 내서, 본문을 외워서 푸는 걸 막을 수 있어요. 고전 지문은 원작의 흐름을 살리도록 원래 지문으로 내는 게 기본이에요.</p><div class="gdemo" data-demo="types" data-label="문제 유형 고르기"></div></li>
    <li><h3>요청문을 AI에게 보내기</h3><p><b>요청문 복사</b>를 누르고 ChatGPT, Claude, Gemini 중 하나를 열어 대화창에 붙여 넣고 보내세요. 무료 계정으로도 돼요.</p><div class="gdemo" data-demo="send" data-label="요청문을 AI에게 보내기"></div></li>
    <li><h3>AI의 답 붙여 넣기</h3><p>AI가 보낸 답을 처음부터 끝까지 복사해 붙여 넣고 <b>시험지로 정리</b>를 누르세요. 앞뒤에 설명이 붙어 있어도 괜찮아요.</p><div class="gdemo" data-demo="paste" data-label="AI의 답 붙여 넣기"></div></li>
@@ -654,10 +652,10 @@ B: Sorry, I can't. I'm going to give it to my dad. He bought me the ticket.
 A: That's sweet. Then please send me a photo of it.
 B: Sure. I'll send you one tonight.`},
 
- {id:'c1-01',grade:'중1',title:'The Fox and the Grapes',kind:'고전',src:'이솝 우화 「여우와 신 포도」',focus:'감각동사 + 형용사',text:`One hot afternoon, a fox was walking in a field. He felt very hungry and thirsty. Then he saw some grapes on a high vine. They looked big and sweet. They smelled wonderful, too. The fox jumped up, but he couldn't reach them. He jumped again and again. Soon his legs felt tired. At last, he stopped and looked up at the grapes. "Those grapes look sour," he said. "They probably taste bad." Then he walked away. But the grapes were really sweet.`},
- {id:'c1-02',grade:'중1',title:'The Ant and the Grasshopper',kind:'고전',src:'이솝 우화 「개미와 베짱이」',focus:'조동사 must · should',text:`It is summer. The ant works hard every day. She carries food to her home. The grasshopper doesn't work. He sings and plays all day. "You should work with me," says the ant. "We must get ready for winter." The grasshopper laughs. "Winter is far away. I don't have to work now." Soon winter comes. Snow covers the fields, and there is no food. The hungry grasshopper visits the ant. The ant gives him some food and says, "Next summer, you must work, too."`},
- {id:'c1-03',grade:'중1',title:'The Lion and the Mouse',kind:'고전',src:'이솝 우화 「사자와 생쥐」',focus:'비교급 · 최상급',text:`The lion was the strongest animal in the forest. One day, he caught a little mouse. "Please let me go," said the mouse. "Someday I will help you." The lion laughed. "You are much smaller than I am. How can you help me?" But he let the mouse go. A few days later, the lion got caught in a hunter's net. He was bigger and stronger than the net, but he couldn't break it. The mouse heard him and bit the ropes with his sharp teeth. Soon the lion was free. The smallest friend was the best helper.`},
- {id:'c1-04',grade:'중1',title:'The Elves and the Shoemaker',kind:'고전',src:'그림 형제 「요정과 구두장이」',focus:'과거시제 부정문 · 의문문',text:`Long ago, there lived a poor shoemaker. He had only enough leather for one pair of shoes. One night, he cut the leather and went to bed. The next morning, he couldn't believe his eyes. There was a perfect pair of shoes on the table! "Who made these shoes?" he asked his wife. She didn't know. "Did someone come in at night?" The next night, they hid and watched. Two little elves came in and worked all night. They didn't have any clothes. So the shoemaker's wife made tiny clothes for them.`},
+ {id:'c1-01',grade:'중1',title:'The Fox and the Grapes',kind:'본문',topic:'고전',src:'이솝 우화 「여우와 신 포도」',focus:'감각동사 + 형용사',text:`One hot afternoon, a fox was walking in a field. He felt very hungry and thirsty. Then he saw some grapes on a high vine. They looked big and sweet. They smelled wonderful, too. The fox jumped up, but he couldn't reach them. He jumped again and again. Soon his legs felt tired. At last, he stopped and looked up at the grapes. "Those grapes look sour," he said. "They probably taste bad." Then he walked away. But the grapes were really sweet.`},
+ {id:'c1-02',grade:'중1',title:'The Ant and the Grasshopper',kind:'본문',topic:'고전',src:'이솝 우화 「개미와 베짱이」',focus:'조동사 must · should',text:`It is summer. The ant works hard every day. She carries food to her home. The grasshopper doesn't work. He sings and plays all day. "You should work with me," says the ant. "We must get ready for winter." The grasshopper laughs. "Winter is far away. I don't have to work now." Soon winter comes. Snow covers the fields, and there is no food. The hungry grasshopper visits the ant. The ant gives him some food and says, "Next summer, you must work, too."`},
+ {id:'c1-03',grade:'중1',title:'The Lion and the Mouse',kind:'본문',topic:'고전',src:'이솝 우화 「사자와 생쥐」',focus:'비교급 · 최상급',text:`The lion was the strongest animal in the forest. One day, he caught a little mouse. "Please let me go," said the mouse. "Someday I will help you." The lion laughed. "You are much smaller than I am. How can you help me?" But he let the mouse go. A few days later, the lion got caught in a hunter's net. He was bigger and stronger than the net, but he couldn't break it. The mouse heard him and bit the ropes with his sharp teeth. Soon the lion was free. The smallest friend was the best helper.`},
+ {id:'c1-04',grade:'중1',title:'The Elves and the Shoemaker',kind:'본문',topic:'고전',src:'그림 형제 「요정과 구두장이」',focus:'과거시제 부정문 · 의문문',text:`Long ago, there lived a poor shoemaker. He had only enough leather for one pair of shoes. One night, he cut the leather and went to bed. The next morning, he couldn't believe his eyes. There was a perfect pair of shoes on the table! "Who made these shoes?" he asked his wife. She didn't know. "Did someone come in at night?" The next night, they hid and watched. Two little elves came in and worked all night. They didn't have any clothes. So the shoemaker's wife made tiny clothes for them.`},
  /* ---------- 중2 ---------- */
  {id:'s1',grade:'중2',title:'Saving Food, Saving People',kind:'본문',topic:'음식',focus:'현재완료 · 관계대명사',text:PLAIN},
  {id:'s2',grade:'중2',title:'Too Spicy!',kind:'대화문',topic:'음식',focus:'이유 말하기 · 현재완료 경험',text:`A: Have you ever eaten a ghost pepper, Eunji?
@@ -697,10 +695,10 @@ A: To hide from its enemies. Let's go to the aquarium and see one this weekend.
 B: Good idea. I want to see it as soon as possible.`},
  {id:'g2-10',grade:'중2',title:'The Secret of Honeybees',kind:'본문',topic:'동물',focus:'가주어 it · 부정대명사',text:`Honeybees are small, but they are very important to people. It is surprising to learn how they work together. A hive has one queen and thousands of worker bees. Some bees collect nectar, and others protect the hive. When a bee finds flowers, it dances to tell the others where they are. It is not easy for us to understand this dance, but bees understand it well. Bees also help plants grow by carrying pollen from one flower to another. Without bees, many fruits and vegetables cannot grow well. So it is important to protect them.`},
 
- {id:'c2-01',grade:'중2',title:'The Happy Prince',kind:'고전',src:'오스카 와일드 「행복한 왕자」',focus:'관계대명사 who · which · that',text:`High above the city stood a statue which people called the Happy Prince. It had eyes that were made of blue jewels, and its body was covered with gold. One cold night, a little swallow that was flying to Egypt stopped to rest at the statue's feet. Suddenly, a drop of water fell on the bird. The Prince was crying. "From here, I can see people who are poor and hungry," he said. "Please take my jewels to them." The swallow carried the jewels to a sick boy and a poor girl. Then it took away the gold which covered the Prince. Winter came, but the swallow never left the Prince who needed help.`},
- {id:'c2-02',grade:'중2',title:'The Ugly Duckling',kind:'고전',src:'안데르센 「미운 오리 새끼」',focus:'수동태',text:`On a farm, a mother duck was sitting on her eggs. One by one, the ducklings were born. The last duckling was bigger and grayer than the others. He was called "the ugly duckling" by everyone. He was laughed at by the other ducks and was even chased by the farm dog. So he ran away from the farm. All winter, he was left alone in the cold. When spring came, he saw some beautiful white swans on a lake. He was afraid, but they swam toward him. Then he looked at himself in the water. He was not an ugly duckling anymore. He was a swan, and he was welcomed by his new family.`},
- {id:'c2-03',grade:'중2',title:'Alice in Wonderland',kind:'고전',src:'루이스 캐럴 『이상한 나라의 앨리스』',focus:'비교급 and 비교급 · 비교급 강조',text:`One sunny afternoon, Alice saw a white rabbit with a pocket watch. She followed it down a hole and fell into a strange world. There she found a little bottle with the words "DRINK ME." After she drank it, she became smaller and smaller. Soon she was much shorter than the door handle! Then she ate a small cake, and she grew bigger and bigger. Her head hit the ceiling. "How strange!" cried Alice. Everything in Wonderland was far stranger than anything at home, but it was also much more exciting.`},
- {id:'c2-04',grade:'중2',title:'The Emperor\'s New Clothes',kind:'고전',src:'안데르센 「벌거벗은 임금님」',focus:'동명사',text:`There once was an emperor who loved wearing new clothes. One day, two men came to the palace. "We are good at making magic cloth," they said. "Foolish people can't see it." The emperor paid them a lot of gold. The men kept pretending to weave, but there was nothing on their machines. Nobody wanted to look foolish, so everyone praised the cloth. Finally, the emperor started walking through the town in his "new clothes." People were afraid of telling the truth. Then a little child shouted, "The emperor isn't wearing anything!" Soon everyone stopped pretending and began laughing.`},
+ {id:'c2-01',grade:'중2',title:'The Happy Prince',kind:'본문',topic:'고전',src:'오스카 와일드 「행복한 왕자」',focus:'관계대명사 who · which · that',text:`High above the city stood a statue which people called the Happy Prince. It had eyes that were made of blue jewels, and its body was covered with gold. One cold night, a little swallow that was flying to Egypt stopped to rest at the statue's feet. Suddenly, a drop of water fell on the bird. The Prince was crying. "From here, I can see people who are poor and hungry," he said. "Please take my jewels to them." The swallow carried the jewels to a sick boy and a poor girl. Then it took away the gold which covered the Prince. Winter came, but the swallow never left the Prince who needed help.`},
+ {id:'c2-02',grade:'중2',title:'The Ugly Duckling',kind:'본문',topic:'고전',src:'안데르센 「미운 오리 새끼」',focus:'수동태',text:`On a farm, a mother duck was sitting on her eggs. One by one, the ducklings were born. The last duckling was bigger and grayer than the others. He was called "the ugly duckling" by everyone. He was laughed at by the other ducks and was even chased by the farm dog. So he ran away from the farm. All winter, he was left alone in the cold. When spring came, he saw some beautiful white swans on a lake. He was afraid, but they swam toward him. Then he looked at himself in the water. He was not an ugly duckling anymore. He was a swan, and he was welcomed by his new family.`},
+ {id:'c2-03',grade:'중2',title:'Alice in Wonderland',kind:'본문',topic:'고전',src:'루이스 캐럴 『이상한 나라의 앨리스』',focus:'비교급 and 비교급 · 비교급 강조',text:`One sunny afternoon, Alice saw a white rabbit with a pocket watch. She followed it down a hole and fell into a strange world. There she found a little bottle with the words "DRINK ME." After she drank it, she became smaller and smaller. Soon she was much shorter than the door handle! Then she ate a small cake, and she grew bigger and bigger. Her head hit the ceiling. "How strange!" cried Alice. Everything in Wonderland was far stranger than anything at home, but it was also much more exciting.`},
+ {id:'c2-04',grade:'중2',title:'The Emperor\'s New Clothes',kind:'본문',topic:'고전',src:'안데르센 「벌거벗은 임금님」',focus:'동명사',text:`There once was an emperor who loved wearing new clothes. One day, two men came to the palace. "We are good at making magic cloth," they said. "Foolish people can't see it." The emperor paid them a lot of gold. The men kept pretending to weave, but there was nothing on their machines. Nobody wanted to look foolish, so everyone praised the cloth. Finally, the emperor started walking through the town in his "new clothes." People were afraid of telling the truth. Then a little child shouted, "The emperor isn't wearing anything!" Soon everyone stopped pretending and began laughing.`},
  /* ---------- 중3 ---------- */
  {id:'g3-01',grade:'중3',title:'What Happens When We Dream',kind:'본문',topic:'과학',focus:'관계대명사 what',text:`Have you ever wondered what your brain does while you are sleeping? Surprisingly, it stays very busy. Scientists have found that most dreams happen during a stage of sleep called REM sleep. During this stage, your eyes move quickly under your eyelids, and that is what gives it its name: Rapid Eye Movement. Most people dream for about two hours every night, but they forget most of what they dream within minutes of waking up. What is even more interesting is that your body can hardly move during REM sleep. This keeps you from acting out what you see in your dreams. If you want to remember what you dreamed, keep a notebook by your bed and write it down as soon as you wake up.`},
  {id:'g3-02',grade:'중3',title:'The Longest Journey',kind:'본문',topic:'우주',focus:'현재완료진행',text:`In 1977, NASA launched a small spacecraft called Voyager 1. It has been traveling through space ever since. Its first mission was to take pictures of Jupiter and Saturn, and it finished that job by 1980. But Voyager 1 didn't stop. It has been flying farther and farther away for almost 50 years. In 2012, it became the first human-made object to leave the huge bubble around the Sun and enter interstellar space. Today, it is so far away that its radio signals take almost a full day to reach Earth. Voyager 1 is also carrying a golden record with music, greetings in 55 languages, and even the sound of laughter. Scientists have been receiving its messages for decades, but its power is running out. Someday it will go silent, but it will keep traveling as Earth's messenger.`},
@@ -737,10 +735,10 @@ A: So it's not a curse?
 B: Right. Scientists say it is no more dangerous than other busy parts of the ocean.
 A: I wish my mom were here to hear this. She was too scared to go on a cruise to the Caribbean!
 B: Tell her tonight. She just needs to check the weather so that she can stay safe.`},
- {id:'c3-01',grade:'중3',title:'The Gift of the Magi',kind:'고전',src:'오 헨리 「크리스마스 선물」',focus:'과거완료',text:`It was the day before Christmas, and Della had only one dollar and eighty-seven cents. She had saved every penny for months. She wanted to buy a gift for her husband, Jim. Jim had a gold watch which his father had given him, but it had no chain. Della had beautiful long hair, so she went out and sold it. With the money, she bought a fine chain for the watch. When Jim came home, he looked at her short hair in surprise. He had sold his watch to buy her a set of combs for her long hair. Each had given up the most precious thing for the other. Their gifts were useless, but their love was priceless.`},
- {id:'c3-02',grade:'중3',title:'The Last Leaf',kind:'고전',src:'오 헨리 「마지막 잎새」',focus:'관계대명사 what · It ~ that 강조 구문',text:`Johnsy was very sick, and she lay in bed looking out the window. Outside, an old vine was losing its leaves. "When the last leaf falls, I will die too," she told her friend Sue. What worried Sue most was that Johnsy had lost hope. That night, there was a terrible storm. In the morning, however, one leaf was still on the vine. Day after day, it stayed there. Johnsy began to eat again, and slowly she got better. Later, Sue told her the truth. It was Mr. Behrman, an old painter downstairs, that had painted the leaf on the wall during the storm. He became very ill that night and died. What he left behind was his greatest painting.`},
- {id:'c3-03',grade:'중3',title:'Little Women',kind:'고전',src:'루이자 메이 올콧 『작은 아씨들』',focus:'so ~ that · too ~ to',text:`The four March sisters lived with their mother while their father was away at war. They were so poor that they could not buy Christmas presents. Jo, who wanted to be a writer, said, "Christmas won't be Christmas without any presents." But on Christmas morning, their mother told them about a poor family nearby. The children there were too hungry to get out of bed. The sisters looked at their own breakfast. It was so warm and delicious that it was hard to give up. Still, they carried it to the poor family. That morning, they had only bread and milk, but they were too happy to feel hungry. It was their best Christmas ever.`},
- {id:'c3-04',grade:'중3',title:'Treasure Island',kind:'고전',src:'로버트 루이스 스티븐슨 『보물섬』',focus:'간접의문문',text:`Jim Hawkins lived with his mother at a small inn by the sea. One day, an old sailor came to stay at the inn. Nobody knew where he had come from or why he looked so worried. After the sailor died, Jim opened his sea chest. Inside, he found an old map with a red X on an island. Jim wondered what the X meant. A doctor who saw the map knew exactly what it was. "This shows where a famous pirate hid his treasure!" he said. Soon Jim was on a ship sailing to the island. But he did not know whether he could trust the friendly cook, Long John Silver. The adventure was only beginning.`}
+ {id:'c3-01',grade:'중3',title:'The Gift of the Magi',kind:'본문',topic:'고전',src:'오 헨리 「크리스마스 선물」',focus:'과거완료',text:`It was the day before Christmas, and Della had only one dollar and eighty-seven cents. She had saved every penny for months. She wanted to buy a gift for her husband, Jim. Jim had a gold watch which his father had given him, but it had no chain. Della had beautiful long hair, so she went out and sold it. With the money, she bought a fine chain for the watch. When Jim came home, he looked at her short hair in surprise. He had sold his watch to buy her a set of combs for her long hair. Each had given up the most precious thing for the other. Their gifts were useless, but their love was priceless.`},
+ {id:'c3-02',grade:'중3',title:'The Last Leaf',kind:'본문',topic:'고전',src:'오 헨리 「마지막 잎새」',focus:'관계대명사 what · It ~ that 강조 구문',text:`Johnsy was very sick, and she lay in bed looking out the window. Outside, an old vine was losing its leaves. "When the last leaf falls, I will die too," she told her friend Sue. What worried Sue most was that Johnsy had lost hope. That night, there was a terrible storm. In the morning, however, one leaf was still on the vine. Day after day, it stayed there. Johnsy began to eat again, and slowly she got better. Later, Sue told her the truth. It was Mr. Behrman, an old painter downstairs, that had painted the leaf on the wall during the storm. He became very ill that night and died. What he left behind was his greatest painting.`},
+ {id:'c3-03',grade:'중3',title:'Little Women',kind:'본문',topic:'고전',src:'루이자 메이 올콧 『작은 아씨들』',focus:'so ~ that · too ~ to',text:`The four March sisters lived with their mother while their father was away at war. They were so poor that they could not buy Christmas presents. Jo, who wanted to be a writer, said, "Christmas won't be Christmas without any presents." But on Christmas morning, their mother told them about a poor family nearby. The children there were too hungry to get out of bed. The sisters looked at their own breakfast. It was so warm and delicious that it was hard to give up. Still, they carried it to the poor family. That morning, they had only bread and milk, but they were too happy to feel hungry. It was their best Christmas ever.`},
+ {id:'c3-04',grade:'중3',title:'Treasure Island',kind:'본문',topic:'고전',src:'로버트 루이스 스티븐슨 『보물섬』',focus:'간접의문문',text:`Jim Hawkins lived with his mother at a small inn by the sea. One day, an old sailor came to stay at the inn. Nobody knew where he had come from or why he looked so worried. After the sailor died, Jim opened his sea chest. Inside, he found an old map with a red X on an island. Jim wondered what the X meant. A doctor who saw the map knew exactly what it was. "This shows where a famous pirate hid his treasure!" he said. Soon Jim was on a ship sailing to the island. But he did not know whether he could trust the friendly cook, Long John Silver. The adventure was only beginning.`}
 ];
 const DEMO={
  analysis:{topic:'음식 낭비를 줄이기 위한 한 학생의 작은 실천',
@@ -774,8 +772,9 @@ const grades=()=>[...new Set(lib.map(p=>p.grade))];
 const GRADE_KEY='epb.grade.v1';
 let curGrade=(()=>{try{const g=localStorage.getItem(GRADE_KEY);return g==='all'||grades().includes(g)?g:null}catch(e){return null}})(),autoAll=null,copied=false,printed=false;
 let kindF='all',topicF='all',query='',pageNo=1,listKey='';
-// 학생이 흥미를 느낄 만한 8개 주제. 고전은 원작 이야기라 주제로 나누지 않음
-const TOPICS=['스포츠','역사','과학','우주','동물','음식','발명·기술','미스터리'];
+// 학생이 흥미를 느낄 만한 8개 주제 + 고전(원작을 다시 쓴 이야기)
+const TOPICS=['스포츠','역사','과학','우주','동물','음식','발명·기술','미스터리','고전'];
+const isCls=p=>p?.topic==='고전';
 const PER=12;
 const norm=t=>t.toLowerCase().replace(/\s+/g,' ').trim();
 function stats(p){
@@ -825,7 +824,7 @@ const SUMMARY={
  'c3-02':'마지막 잎새에 희망을 건 존시와 그 잎을 그린 늙은 화가',
  'c3-03':'크리스마스 아침, 아침밥을 이웃에게 양보한 마치 가의 네 자매',
  'c3-04':'늙은 선원이 남긴 보물 지도를 들고 모험을 떠나는 짐 호킨스'};
-const kdB=p=>`<span class="kd${p.kind==='대화문'?' dlg':p.kind==='고전'?' cls':''}">${esc(p.kind)}</span>`;
+const kdB=p=>`<span class="kd${p.kind==='대화문'?' dlg':''}">${esc(p.kind)}</span>`;
 const gb=g=>`<span class="gb" data-g="${esc(g)}">${esc(g)}</span>`;
 const tpB=p=>p.topic?`<span class="tp" data-t="${esc(p.topic)}">${esc(p.topic)}</span>`:'';
 $('#tf').innerHTML=[['all','모든 주제'],...TOPICS.map(t=>[t,t])].map(([v,l])=>`<button data-t="${esc(v)}" aria-pressed="${v==='all'}">${esc(l)}</button>`).join('');
@@ -845,7 +844,7 @@ function renderLib(){
  const shown=list.slice((pageNo-1)*PER,pageNo*PER);
  renderPager(pages);
  fltSummary();
- $('#units').innerHTML=!list.length?`<div class="nores">${q?`‘${esc(query.trim())}’에 맞는 지문이 ${all?'':esc(curGrade)+'에는 '}없어요.<br>${all?'다른 낱말로 찾아보거나 검색어를 지워 주세요.':'다른 학년에 있을 수도 있어요.'}<br>${all?'':'<button class="btn sm" data-all>전체 학년에서 찾기</button> '}<button class="btn sm ghost" data-clear>검색어 지우기</button>`:topicF!=='all'&&kindF==='고전'?`고전 지문은 주제로 나누지 않아요.<br><button class="btn sm" data-alltopic>모든 주제 보기</button>`:'이 조건에 맞는 지문이 없어요.'}</div>`:shown.map(p=>{
+ $('#units').innerHTML=!list.length?`<div class="nores">${q?`‘${esc(query.trim())}’에 맞는 지문이 ${all?'':esc(curGrade)+'에는 '}없어요.<br>${all?'다른 낱말로 찾아보거나 검색어를 지워 주세요.':'다른 학년에 있을 수도 있어요.'}<br>${all?'':'<button class="btn sm" data-all>전체 학년에서 찾기</button> '}<button class="btn sm ghost" data-clear>검색어 지우기</button>`:'이 조건에 맞는 지문이 없어요.'}</div>`:shown.map(p=>{
   return `<button class="pc" data-id="${esc(p.id)}" aria-pressed="${p.id===selId}">
    <span class="pc-art">${kdB(p)}${gb(p.grade)}${tpB(p)}<span class="stamp">선택됨</span></span>
    <span class="pc-body"><b class="pc-t">${esc(p.title)}</b>${p.src?`<span class="pc-o">원작 ${esc(p.src)}</span>`:''}<span class="pc-f">${esc(p.focus)}</span><span class="pc-s">${esc(SUMMARY[p.id]||'')}</span><span class="pc-m">${stats(p)}</span></span></button>`}).join('');
@@ -909,7 +908,7 @@ function choose(id){if(id!==selId)copied=false;selId=id;renderLib();sync()}
 $('#grades').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b||b.dataset.g===curGrade)return;curGrade=b.dataset.g;autoAll=null;try{localStorage.setItem(GRADE_KEY,curGrade)}catch(e){}renderLib()});
 $('#kf').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;kindF=b.dataset.k;renderLib()});
 $('#tf').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;topicF=b.dataset.t;renderLib()});
-$('#units').addEventListener('click',e=>{if(e.target.closest('[data-clear]')){clearQ();$('#q').focus();return}if(e.target.closest('[data-all]')){curGrade='all';autoAll=null;renderLib();return}if(e.target.closest('[data-alltopic]')){topicF='all';renderLib();return}const b=e.target.closest('button[data-id]');if(b)openPs(b.dataset.id)});
+$('#units').addEventListener('click',e=>{if(e.target.closest('[data-clear]')){clearQ();$('#q').focus();return}if(e.target.closest('[data-all]')){curGrade='all';autoAll=null;renderLib();return}const b=e.target.closest('button[data-id]');if(b)openPs(b.dataset.id)});
 function clearQ(){query='';$('#q').value='';if(autoAll&&curGrade==='all')curGrade=autoAll;autoAll=null;renderLib()}
 $('#q').addEventListener('input',e=>{
  const was=query.trim();query=e.target.value;
@@ -974,7 +973,7 @@ const useVar=()=>$('#vr').checked;
 const VR_D={base:'내용은 같고 표현만 바꾼 지문으로 내서, 본문을 외워 푸는 걸 막아요',cls:'고전은 원작의 흐름을 살리도록 원래 지문으로 내요. 켜면 인물, 사건, 결말, 대사는 그대로 두고 서술 표현만 바꿔요'};
 let clsMode=false,varPref=null;
 function clsDefaults(){
- const isC=curPassage()?.kind==='고전';if(isC===clsMode)return;
+ const isC=isCls(curPassage());if(isC===clsMode)return;
  if(isC){varPref=$('#vr').checked;$('#vr').checked=false}else if(varPref!==null){$('#vr').checked=varPref;varPref=null}
  clsMode=isC;$('#vrDesc').textContent=isC?VR_D.cls:VR_D.base;
 }
@@ -1021,7 +1020,7 @@ ${head}
 1. 지문 분석: 주제 한 줄(한국어), 지문에 나온 문법 포인트와 그 문법이 쓰인 부분(지문에 실제로 있는 그대로), 핵심 어휘와 뜻
 2. ${v?`변형 지문 만들기 (변형 정도: ${lvV()} · ${LVP[lvV()]})
    - 이야기 흐름, 등장인물, 숫자·사실은 그대로 두고 단어 선택과 문장 구조를 바꿉니다.
-${p?.kind==='고전'?`   - 고전 작품을 다시 쓴 지문입니다. 등장인물 이름, 사건 순서, 결말, 따옴표 안의 대사는 그대로 두고 서술 문장의 표현만 바꿉니다.
+${isCls(p)?`   - 고전 작품을 다시 쓴 지문입니다. 등장인물 이름, 사건 순서, 결말, 따옴표 안의 대사는 그대로 두고 서술 문장의 표현만 바꿉니다.
    - 변형 정도와 관계없이 내용을 보태거나 빼지 않고, 문장 순서도 바꾸지 않습니다.
    - 따옴표 안의 대사를 뺀 서술 문장은 원래 문장 그대로 남기지 마세요.
 `:`   - 원래 지문의 문장을 그대로 남기지 마세요. 학생이 본문을 외워서 풀 수 없어야 합니다.
@@ -1048,7 +1047,7 @@ ${v?`변형 지문
 - 관사(a, an, the)나 전치사만 바꾸는 변형은 하지 않습니다. 뜻은 그대로인데 어색해지기만 합니다. 예: "It is Saturday morning." → "It is a Saturday morning." (X)
 - 문법적으로 맞더라도 ${g} 교과서에 나오지 않을 어색한 표현은 쓰지 않습니다. 원어민이 읽어도 자연스러운 문장만 씁니다.
 - 요일·달·식사·때를 나타내는 굳은 표현(on Saturday, at breakfast, in the morning)과 사람·장소 이름은 바꾸지 않습니다.
-- ${lvV()==='강하게'&&p?.kind!=='고전'?'내용을 보탤 때도 원래 지문의 사실과 어긋나는 내용은 넣지 않습니다.':'원래 지문에 없는 내용을 보태거나, 있는 내용을 빼지 않습니다.'}
+- ${lvV()==='강하게'&&!isCls(p)?'내용을 보탤 때도 원래 지문의 사실과 어긋나는 내용은 넣지 않습니다.':'원래 지문에 없는 내용을 보태거나, 있는 내용을 빼지 않습니다.'}
 - 원래 지문보다 어려운 단어나 문법으로 바꾸지 않습니다.
 `:''}문제
 - 지문을 읽지 않아도 상식만으로 풀리는 문제는 내지 않습니다.
