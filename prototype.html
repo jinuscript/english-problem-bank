@@ -1132,6 +1132,8 @@ function splitQ(q,box){
 }
 function parse(raw){
  let t=raw.trim();
+ // 요청문을 그대로 붙여 넣은 경우: 요청문에만 있는 [답 형식] 표시로 알아봄
+ if(/\[\s*답\s*형식\s*\]/.test(t)){const e=new Error('요청문을 붙여 넣으셨어요. 요청문을 AI에게 보내고, AI가 보낸 답을 복사해 붙여 넣어 주세요.');e.noFix=true;throw e}
  const fence=t.match(/```(?:json)?\s*([\s\S]*?)```/);if(fence)t=fence[1];
  const a=t.indexOf('{'),b=t.lastIndexOf('}');
  if(a<0||b<=a)throw new Error('답에서 JSON을 찾지 못했어요. 답이 중간에 끊겼는지 확인해 주세요.');
@@ -1139,6 +1141,9 @@ function parse(raw){
  let d;try{d=JSON.parse(t)}catch(e){throw new Error('답의 형식이 조금 틀렸어요 (쉼표나 따옴표가 빠졌을 수 있어요).')}
  if(!Array.isArray(d.problems)||!d.problems.length)throw new Error('답에 문제(problems)가 없어요.');
  const s=v=>typeof v==='string'?v:v==null?'':String(v);
+ // 빈 틀만 온 경우: 모든 문제의 발문·보기·정답이 비어 있으면 시험지를 만들지 않음
+ const empty=p=>!s(p?.question).trim()&&!s(p?.answer).trim()&&!(Array.isArray(p?.choices)&&p.choices.some(c=>s(c).trim()));
+ if(d.problems.every(empty))throw new Error('AI의 답에 문제 내용이 비어 있어요. AI가 보낸 답을 복사했는지 확인하거나, 다시 답해 달라고 해 주세요.');
  return {analysis:{topic:s(d.analysis?.topic),grammar:(d.analysis?.grammar||[]).map(g=>({name:s(g.name),examples:(g.examples||[]).map(s).filter(Boolean)})),vocab:(d.analysis?.vocab||[]).map(v=>({word:s(v.word),meaning:s(v.meaning)}))},
   variant:s(d.variant),
   problems:d.problems.map(p=>({area:s(p.area).includes('쓰기')?'쓰기':'읽기',type:s(p.type),...(([question,box])=>({question,box}))(splitQ(s(p.question),s(p.box).trim())),passage:s(p.passage),choices:Array.isArray(p.choices)?p.choices.map(s).filter(c=>c.trim()).map(unNum):[],answer:s(p.answer),explanation:s(p.explanation),rubric:Array.isArray(p.rubric)?p.rubric.map(s).filter(Boolean):[]}))};
@@ -1149,7 +1154,7 @@ function demoData(withProblems=true){
 }
 $('#go').addEventListener('click',()=>{
  const raw=$('#ans').value;if(!raw.trim()){warn('AI의 답을 먼저 붙여 넣어 주세요.');$('#ans').focus();return}
- let d;try{d=parse(raw)}catch(e){warn(e.message,true);return}
+ let d;try{d=parse(raw)}catch(e){warn(e.message,!e.noFix);return}
  $('#fixcp').hidden=true;
  setData(d);renderAnalysis();renderPaper();progress();cheer(items.length);
  if(innerWidth<941)$('#s5').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
