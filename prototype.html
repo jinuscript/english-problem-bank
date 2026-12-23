@@ -104,6 +104,7 @@ main.wrap{padding-block:32px 80px;width:100%} /* 그리드 안에서 내용 폭�
 .sh h2{font-size:22px}
 .sh.col{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:8px}
 .hdesc{margin:0;color:var(--mute);font-size:14.5px;line-height:1.55;text-wrap:pretty}
+.sent{display:inline-block}
 .sh .x{margin-left:auto}
 label{display:grid;gap:8px;font-weight:600;font-size:14px;color:var(--mute)}
 select,input,textarea{width:100%;min-height:52px;padding:12px 16px;border:0;border-radius:14px;background:var(--raise);color:var(--ink);font-size:16px}
@@ -490,7 +491,7 @@ dialog h2{font-size:22px;margin-bottom:20px}
  <div>
   <div class="ctx ctx3"><div data-chosen></div><div class="setl"><span id="setInfo"></span></div></div>
   <section class="step" id="s3c">
-   <div class="sh col"><h2 id="h3p" tabindex="-1">AI에게 요청문을 보내 주세요</h2><p class="hdesc">복사한 요청문을 AI 대화창에 붙여 넣고 보내세요. 무료 계정도 돼요.</p></div>
+   <div class="sh col"><h2 id="h3p" tabindex="-1">AI에게 요청문을 보내 주세요</h2><p class="hdesc"><span class="sent">복사한 요청문을 AI 대화창에 붙여 넣고 보내세요.</span> <span class="sent">무료 계정도 돼요.</span></p></div>
    <button class="btn wide" id="cpy">요청문 복사</button>
    <div class="ais">
     <a class="btn ghost sm" href="https://chatgpt.com/" target="_blank" rel="noopener" aria-label="ChatGPT 새 탭에서 열기"><img class="aic" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAYFBMVEX///8AAADz8/O/v7+qqqq4uLj4+Pjo6Oh+fn7h4eHExMSwsLDKysrZ2dmioqImJiYrKytpaWmNjY3T09NMTExCQkJUVFR2dnYbGxszMzOHh4cODg5cXFwhISGUlJQ5OTkNyEhkAAADGElEQVRYhe1X2XbqMAzMQuw4KxBCCKHl///y2pJl5AVKOee+VS/E4JloGckmy/7sP5rqqnJSn6L765aj1f0HcHnLmR2K3+LLPLAuE7LrpneJKnxvq6RU1RkXSPS1TG/gO4jcvU2dPWdO8ie8MNsaFs8YxLP7gaCGmMn6E4Dmoen7bofO1C/xhd5xdYsFEHvnkIJkHF8RDHpDwZ61Dfz3Nvc8jE0rYMGnDoOvhb8BGJ7CO+NzaZ4kxnsmLUuX/Tp0isHvADJbCz94qWNfrCumTPsk/mrrVJCj7j3fXgGP+jHVZIecEezYpupCv9whe0o/VTEeKnbdMQL8Xs2AXVfXWCaG7wgPDVTCByewSshb/Aqha0pMG5Y3IEAlbPg+UcPq0swJgsEKzCNobBvsqQcfjRWFMFqXOQGbKjdSAXE2AV5R0TgBeF92WAOn/yGWd4ZlVwmC4QExeQQrDnxlTWvokkUE1AYCJbZSKmBk+VKqSZ2cgG1R6MTBpsLsmkOCMSLgG4Ls17ntOTIt700QgUwT4GzaGlp7LpQ8iVuZJGgLrKu0b8z5eJVUKAl7TkUbE+henEy/V5QUL4aZANMXUiQJYEwAgdiC0WgqY2fpQAlLEAgiyPZhP6wPfVIHBmX0PIgJeq7wHmebLySf4MKmPxoMsYUmehVL2SNITaWgS45+MwUEQyRm3am4b0+nhnRDEjvbI9CfXwGeRi9r/mlvOZuwjMc8cTZofd9t6LbCw8VF5ROYG8AW4g3B6vzQu5oLK4VHYAdwIgTTUDgv8hl752zDYQQDyCRxxlfUH9NM2VgpoSQkQb8sMd5tMlybKxwmw6zajI7MZzeEEZKAdmTneoPFeJy59ydXrYG/VJAm6ZyH6IxWlufXC7MxILen0WhBenV7Crfno6dwPt1tBC8vadB1BzeqbPCuw2CWijTUGk6C29D1fXlE+Olx2WZT56m5hrA2MsG1SQGHpk4ewcn1rADv3rn7TwuewCPGc257felucBE3QNqE6vrCXru5vXNX94zGK9rv/3hoU7Vrn0/++iBH2Zbdx+g/e8f+AUjCHMA9oP1SAAAAAElFTkSuQmCC" alt="" width="18" height="18">ChatGPT</a>
